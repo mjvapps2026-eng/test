@@ -1,0 +1,287 @@
+# =============================================================================
+# Master .gitignore
+# Master copy: C:/Dev/.gitignore. Copy it into the root of each new project.
+# Git only reads the copy inside a project's own repository.
+#
+# Ignoring a file does not untrack it if it was already committed. For that:
+#   git rm --cached <file>
+# To see which rule ignores a file:
+#   git check-ignore -v <file>
+# =============================================================================
+
+
+# --- Secrets and credentials -------------------------------------------------
+.env
+.env.*
+*.env
+.envrc
+# Templates with no real values are safe to commit
+!.env.example
+!.env.sample
+!.env.template
+!example.env
+
+# Private keys and keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.ppk
+*.jks
+*.keystore
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Credential files
+credentials.json
+client_secret*.json
+service-account*.json
+serviceAccountKey.json
+secrets.json
+secrets.yml
+secrets.yaml
+.netrc
+_netrc
+.pypirc
+.aws/
+.azure/
+.gcloud/
+
+
+# --- Windows -----------------------------------------------------------------
+[Tt]humbs.db
+[Tt]humbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
+
+
+# --- macOS -------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+__MACOSX/
+
+
+# --- Linux -------------------------------------------------------------------
+.directory
+.fuse_hidden*
+.nfs*
+.Trash-*
+
+
+# --- Editors and IDEs --------------------------------------------------------
+# VS Code: ignore personal state, keep settings worth sharing
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+.history/
+*.vsix
+
+# JetBrains
+.idea/
+*.iml
+*.iws
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Vim, Emacs, Sublime and others
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+
+# --- AI coding tools (personal settings only) --------------------------------
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+.aider*
+
+
+# --- Logs, temp files and backups --------------------------------------------
+*.log
+logs/
+*.pid
+*.pid.lock
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+tmp/
+temp/
+.cache/
+
+
+# --- Local databases ---------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+
+# --- Build output and coverage -----------------------------------------------
+# If a project keeps source in a folder with one of these names, delete the line
+build/
+dist/
+out/
+coverage/
+*.lcov
+.nyc_output/
+test-results/
+playwright-report/
+
+
+# --- Node, JavaScript and TypeScript -----------------------------------------
+# Lock files (package-lock.json, yarn.lock, pnpm-lock.yaml) should be committed
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+.parcel-cache/
+.turbo/
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.astro/
+.angular/
+.docusaurus/
+.vite/
+.expo/
+storybook-static/
+
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+
+
+# --- .NET --------------------------------------------------------------------
+# bin/ is not ignored outright, because other stacks keep real scripts there
+[Oo]bj/
+[Bb]in/[Dd]ebug/
+[Bb]in/[Rr]elease/
+[Tt]est[Rr]esults/
+*.nupkg
+*.snupkg
+
+
+# --- Java, Kotlin and Android ------------------------------------------------
+.gradle/
+.kotlin/
+target/
+*.class
+*.apk
+*.aab
+local.properties
+hs_err_pid*
+
+
+# --- C, C++, Rust and Go -----------------------------------------------------
+*.o
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.so
+*.dylib
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+
+
+# --- PHP and Ruby ------------------------------------------------------------
+# vendor/ is left out, because Go and some PHP projects commit it. For most
+# PHP and Ruby projects, uncomment the next line.
+# vendor/
+.bundle/
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+
+# --- Swift, Xcode and Flutter ------------------------------------------------
+xcuserdata/
+DerivedData/
+.build/
+Pods/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+
+# --- Infrastructure and deployment -------------------------------------------
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!example.tfvars
+.vercel/
+.netlify/
+.wrangler/
+.dev.vars
+.serverless/
+.firebase/
+docker-compose.override.yml
+
+
+# --- Project-specific rules --------------------------------------------------
+# Add anything unique to this project below
